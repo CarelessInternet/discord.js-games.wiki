@@ -13,6 +13,7 @@ export interface GameParameters {
     title?: string;
     color?: ColorResolvable;
     footer?: string;
+    winMessage?: string;
   };
 }
 ```
