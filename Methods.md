@@ -16,7 +16,7 @@ Plays a game of rock paper scissors
 {
   opponent?: discord.js#GuildMember;
   embed?: {
-    winMessage?: string; /* example: '{user} has won against {opponent}!' */
+    // winMessage?: string; /* example: '{user} has won against {opponent}!' */
     tieMessage?: string;
     timeEndMessage?: string;
   }
@@ -68,7 +68,6 @@ Plays the slot machine
 {
   emojis: Array<discord.js#EmojiResolvable>;
   embed?: {
-    winMessage?: string;
     loseMessage?: string;
   }
 } & GameParameters
@@ -113,7 +112,7 @@ Plays a game of connect four
 {
   opponent?: discord.js#GuildMember;
   embed?: {
-    winMessage?: string; /* example: '{user} has won against {opponent}!' */
+    // winMessage?: string; /* example: '{user} has won against {opponent}!' */
     tieMessage?: string;
     timeEndMessage?: string;
   }
@@ -159,7 +158,7 @@ Plays a classic game of blackjack
 ```
 {
   embed?: {
-    winMessage?: string; /* example: '{user} has won against {opponent}!' */
+    // winMessage?: string; /* example: '{user} has won against {opponent}!' */
     tieMessage?: string;
     loseMessage?: string;
     timeEndMessage?: string;
@@ -190,6 +189,57 @@ client.on('interactionCreate', async interaction => {
 client.on('messageCreate', message => {
   if (message.content === 'blackjack') {
     blackjack({ message });
+  }
+});
+```
+
+## dice()
+
+Rolls some dice
+
+### Response
+
+`Promise<boolean>`
+
+### Parameters
+
+```
+{
+  diceEmojis: EmojiResolvable[];
+  dice: number[];
+  embed?: {
+    loseMessage?: string;
+  }
+} & GameParameters
+```
+
+### Examples
+
+```js
+const { dice } = require('discord.js-games');
+
+client.on('interactionCreate', async interaction => {
+  if (!interaction.isCommand()) return;
+
+  if (interaction.commandName === 'dice') {
+    const result = await dice({
+      message: interaction,
+      diceEmojis: ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣'],
+      dice: [interaction.options.getInteger('side'), interaction.options.getInteger('side2')],
+      embed: {
+        color: 'GREEN',
+      }
+    });
+    console.log('result:', result);
+  }
+});
+client.on('messageCreate', message => {
+  if (message.content === 'dice') {
+    dice({
+      message,
+      diceEmojis: ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣'],
+      dice: [5, 2]
+    });
   }
 });
 ```
