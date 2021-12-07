@@ -17,36 +17,3 @@ export interface GameParameters {
   };
 }
 ```
-
-## Buttons
-
-```ts
-import { MessageButtonStyleResolvable } from 'discord.js';
-
-export interface Buttons {
-  id: string;
-  label: string;
-  style: MessageButtonStyleResolvable;
-}
-```
-
-## BlackjackCard
-
-```ts
-export interface BlackjackCard {
-  code: string;
-  value: string;
-  suit: 'SPADES' | 'DIAMONDS' | 'HEARTS' | 'CLUBS';
-}
-```
-
-## RPSReacted
-
-```ts
-import { Snowflake } from 'discord.js';
-
-export interface RPSReacted {
-  userId: Snowflake;
-  customId: string;
-}
-```
